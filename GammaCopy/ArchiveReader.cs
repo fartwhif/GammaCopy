@@ -97,7 +97,7 @@ namespace GammaCopy
                         break;
 
                     case FileFormat.SevenZip:
-                        using (var archive = SevenZipArchive.Open(data))
+                        using (var archive = SevenZipArchive.OpenArchive(data))
                         {
                             using (var reader = archive.ExtractAllEntries())
                             {
@@ -129,7 +129,7 @@ namespace GammaCopy
                     case FileFormat.Rar5:
                     case FileFormat.lzip:
                     case FileFormat.XZ:
-                        using (var archive = ArchiveFactory.Open(data))
+                        using (var archive = ArchiveFactory.OpenArchive(data))
                         {
                             foreach (var entry in archive.Entries)
                             {

@@ -203,7 +203,7 @@ namespace GammaCopy.Formats
             List<KeyValuePair<string, byte[]>> filsBytes = new List<KeyValuePair<string, byte[]>>();
             try
             {
-                using (var archive = ArchiveFactory.Open(stream))
+                using (var archive = ArchiveFactory.OpenArchive(stream))
                 {
                     foreach (var entry in archive.Entries)
                     {

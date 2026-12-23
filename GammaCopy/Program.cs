@@ -764,7 +764,7 @@ namespace GammaCopy
                     segment.FileStream.Seek(0, SeekOrigin.Begin);
                     if (segment.Archive == null)
                     {
-                        segment.Archive = ArchiveFactory.Open(segment.FileStream);
+                        segment.Archive = ArchiveFactory.OpenArchive(segment.FileStream);
                     }
                     child.FileStream = new MemoryStream();
                     //segment.Archive.Entries.FirstOrDefault(k => k.VolumeIndexFirst == child.ArchiveIndex).WriteTo(child.FileStream);
@@ -792,7 +792,7 @@ namespace GammaCopy
 
                     //                //if (segment.Archive2 == null)
                     //                //{
-                    //                //    segment.Archive2 = ArchiveFactory.Open(segment.FileStream, new ReaderOptions() { LeaveStreamOpen = true, LookForHeader = true });
+                    //                //    segment.Archive2 = ArchiveFactory.OpenArchive(segment.FileStream, new ReaderOptions() { LeaveStreamOpen = true, LookForHeader = true });
                     //                //}
                     //                if (segment.Archive == null)
                     //{
