@@ -19,7 +19,7 @@ License is Apache 2.0 because of [Crc32.cs](https://github.com/damieng/DamienGKi
 
 ***
 ## Disclaimer
-**You are responsible for your own actions.** If you mess something up or loose data while using this software, it's your fault, and your fault only.
+**You are responsible for your own actions.** If you mess something up or lose data while using this software, it's your fault, and your fault only.
 
 - *I am in no way affiliated with, nor is this project endorsed by [SmokeMonsterPacks](https://github.com/SmokeMonsterPacks) or SmokeMonster.*
 
@@ -107,4 +107,3 @@ Finding orphaned metadata cache entries, metadata cache size: 0.
 metadata cache pruning took 00:00:00.0072307.
 Refreshing metadata cache for: Z:\emulation
 ```
-
