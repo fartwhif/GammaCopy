@@ -2,6 +2,15 @@
 
 # GammaCopy
 
+
+GammaCopy is a C# console tool that hashes files (recursively, including entries inside 7-Zip archives and ISO images) into a SQLite metadata cache and SMDB dat files, then rebuilds or verifies a target file set from those dats by copying plain files or extracting the matching archive/ISO entries, with coverage reports and extra-file/empty-folder cleanup.
+
+Three subcommands:
+
+ - Parse — walks each source folder, computes MD5/SHA1/SHA256/CRC32 per file, normalizes paths, writes an SMDB dat.
+ - Index — maintains %APPDATA%/GammaCopy/index.db: prunes rows whose files vanished, re-hashes stale/changed files (path-md5 + length + timestamps as the staleness key), traverses archives/ISOs for per-entry MD5s, batch-inserts results.
+ - Build — per dat: finds output-pending entries by MD5 compare, optionally deletes extras/empty folders, emits coverage (existant/metadata/hybrid), then writes missing files — plain copy with timestamps preserved, or archive/ISO extraction via the Result parent/child tree (GetPrime/Traverse/EstablishFileStream).
+
 An `.SMDB` file, template file, sometimes called a layout, is like a `.ZIP` file but without the actual data.  Save folder and file structure to a template file.  Restore files and folder structure based on a given template and the existing available source material.  GammaCopy has a Highly optimized metadata caching system, incorruptible, with deep archive traversal - for example it will find a file buried several layers deep in a `.RAR` within a `.ZIP` from an `.ISO` inside a `.7z`, and so on, and it will store its hash in an `SQLite` database so that if the data is ever needed GammaCopy has recorded the source material's existence and exactly how to retrieve it.
 
 Template files allow rebuilding files and file organization, and sharing and archiving of file metadata by use of [checksums](https://en.wikipedia.org/wiki/Checksum).  Depending on what data is available, they can be used to restore fully or partially a copy of the original file and folder layout.  Templates can be shared without sharing the actual data.
